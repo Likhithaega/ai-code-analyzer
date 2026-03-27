@@ -1,0 +1,15 @@
+# Node
+node_modules/
+out/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.env
+
+# VSCode
+.vscode/
+
+# Logs
+*.log

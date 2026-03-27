@@ -1,0 +1,76 @@
+{
+  "name": "vscode-extension",
+  "displayName": "AI Code Analyzer",
+  "description": "Analyze code using AI",
+  "version": "0.0.1",
+  "publisher": "likhitha",
+  "type": "module",
+
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+
+  "categories": ["Other"],
+
+  "activationEvents": [
+    "onCommand:vscode-extension.analyzeCode"
+  ],
+
+  "main": "./out/extension.js",
+
+  "files": [
+    "out",
+    "package.json",
+    "README.md"
+  ],
+
+  "contributes": {
+    "commands": [
+      {
+        "command": "vscode-extension.analyzeCode",
+        "title": "Analyze Code"
+      }
+    ],
+
+    "menus": {
+      "editor/context": [
+        {
+          "command": "vscode-extension.analyzeCode",
+          "when": "editorTextFocus",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "vscode-extension.analyzeCode",
+          "when": "resourceLangId == javascript || resourceLangId == python || resourceLangId == typescript || resourceLangId == java || resourceLangId == cpp",
+          "group": "navigation"
+        }
+      ]
+    },
+
+    "keybindings": [
+      {
+        "command": "vscode-extension.analyzeCode",
+        "key": "ctrl+alt+a",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src"
+  },
+
+  "devDependencies": {
+    "@types/vscode": "^1.110.0",
+    "@types/node": "22.x",
+    "typescript": "^5.9.3",
+    "eslint": "^9.39.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
