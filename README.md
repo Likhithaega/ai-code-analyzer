@@ -43,7 +43,7 @@ An AI-powered VS Code extension that analyzes code and provides intelligent impr
 ### 🔹 Backend (Flask)
 
 ```bash
-cd backend
+cd flask-backend
 pip install -r requirements.txt
 python app.py
 ```

@@ -1,11 +1,13 @@
 from flask import Flask, request, jsonify
 import requests
+from dotenv import load_dotenv
 import os
+load_dotenv()
 app = Flask(__name__)
 #API KEY
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
-MODEL_NAME = "llama-3.1-8b-instant"
+MODEL_NAME = "openai/gpt-oss-20b"
 
 
 # Normalize language names
@@ -87,7 +89,7 @@ Code:
                 {"role": "user", "content": prompt}
             ],
             "temperature": 0.3,
-            "max_tokens": 1000
+            "max_tokens": 1200
         }
 
         response = requests.post(
